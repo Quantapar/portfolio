@@ -18,7 +18,11 @@ export function ProjectShowcase({ project }: ProjectShowcaseProps) {
     { label: "Source", href: project.sourceUrl },
     { label: "My contribution", href: project.contributionUrl },
     { label: "Post on X", href: project.postUrl },
-    { label: "Featured on Vibrant.design", href: project.featureUrl },
+    // A feature with a badge shows the badge instead, below.
+    {
+      label: "Featured on Vibrant.design",
+      href: project.featureBadge ? undefined : project.featureUrl,
+    },
   ].filter((link) => link.href);
 
   return (
@@ -91,6 +95,24 @@ export function ProjectShowcase({ project }: ProjectShowcaseProps) {
             </a>
           ))}
         </p>
+      ) : null}
+
+      {project.featureUrl && project.featureBadge ? (
+        <a
+          href={project.featureUrl}
+          target="_blank"
+          rel="noreferrer"
+          title={project.featureBadge.title}
+          className="self-start"
+        >
+          <img
+            src={project.featureBadge.src}
+            alt={project.featureBadge.title}
+            width={232}
+            height={54}
+            className="h-auto w-[136px]"
+          />
+        </a>
       ) : null}
     </article>
   );

@@ -60,6 +60,24 @@ export function LiveWork({ project }: LiveWorkProps) {
           </Suspense>
         ) : null}
       </div>
+      {project.featureUrl && project.featureBadge ? (
+        <a
+          href={project.featureUrl}
+          target="_blank"
+          rel="noreferrer"
+          title={project.featureBadge.title}
+          // Small, so the piece stays the first thing you see.
+          className="absolute top-4 right-4 z-10 sm:top-5 sm:right-5"
+        >
+          <img
+            src={project.featureBadge.src}
+            alt={project.featureBadge.title}
+            width={232}
+            height={54}
+            className="h-auto w-[112px] sm:w-[136px]"
+          />
+        </a>
+      ) : null}
       <TransitionLink
         // Back to the page the piece was opened from, at the thumbnail that was clicked.
         // Someone who arrived here directly has no such page, and goes home.

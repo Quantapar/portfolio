@@ -16,9 +16,13 @@ export type Project = {
     videoSrc?: string;
     archiveNote?: string;
     liveUrl?: string;
+    /** Its thumbnail opens `liveUrl` straight away instead of the write-up. */
+    opensLive?: boolean;
     sourceUrl?: string;
     contributionUrl?: string;
     featureUrl?: string;
+    /** The badge image for `featureUrl`. */
+    featureBadge?: { src: string; title: string };
     /** The post on X where this was first shared. */
     postUrl?: string;
     tech?: string[];
@@ -40,6 +44,7 @@ export const projects: Project[] = [
         videoSrc: "/work/neatlogs.mp4",
         archiveNote: "This recording preserves the version I designed and shipped during my internship, before later changes to neatlogs.com.",
         featureUrl: "https://vibrant.design/website/l4accpy-neatlogs-com",
+        featureBadge: { src: "/work/badges/laurel-blue.svg", title: "Featured on Vibrant Design" },
         tech: ["React", "TypeScript", "Tailwind CSS", "UI/UX"]
     },
     {
@@ -86,6 +91,7 @@ export const projects: Project[] = [
         src: "/work/mobile-ui.jpg",
         srcSize: { width: 1600, height: 1000 },
         liveUrl: "https://mobile-ui.quantapar.com/",
+        opensLive: true,
         tech: ["React", "TypeScript", "CSS", "Motion"]
     },
     {
@@ -100,6 +106,7 @@ export const projects: Project[] = [
         src: "/work/jagruk-jaipur.jpg",
         srcSize: { width: 1600, height: 1000 },
         liveUrl: "https://jagrukjaipur.quantapar.com/",
+        opensLive: true,
         tech: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"]
     }, {
         slug: "100xdevs",
@@ -113,6 +120,7 @@ export const projects: Project[] = [
         src: "/work/100xdevs.jpg",
         srcSize: { width: 1600, height: 998 },
         liveUrl: "https://100xdevs.quantapar.com/",
+        opensLive: true,
         sourceUrl: "https://github.com/Quantapar/100xDevs-Frontend",
         tech: ["React", "Tailwind CSS", "Framer Motion"]
     }, {
@@ -127,6 +135,7 @@ export const projects: Project[] = [
         src: "/work/krane-apps.png",
         srcSize: { width: 1024, height: 566 },
         liveUrl: "https://krane-apps-github-style-website.vercel.app/",
+        opensLive: true,
         sourceUrl: "https://github.com/bluntbrain/krane-apps-github-style-website",
         tech: ["React", "UI Design", "Open Source"]
     }, {
@@ -238,6 +247,8 @@ export const projects: Project[] = [
         src: "/work/experiments/earth-timeline.jpg",
         srcSize: { width: 768, height: 480 },
         videoSrc: "/work/experiments/earth-timeline.mp4",
+        featureUrl: "https://vibrant.design/feed/36imvo0-earth-deep-time-scroll-timeline",
+        featureBadge: { src: "/work/badges/gold-blue.svg", title: "Vibrant Gold on Vibrant Design" },
         tech: ["React", "TypeScript", "WebGL", "GLSL"]
     },
     {

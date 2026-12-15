@@ -30,7 +30,7 @@ function toItem(project: Project): WorkItem {
         key: workKey(project),
         title: projectTitle(project),
         image: project.src,
-        to: `/work/${project.slug}`,
+        to: project.opensLive && project.liveUrl ? project.liveUrl : `/work/${project.slug}`,
     };
 }
 
