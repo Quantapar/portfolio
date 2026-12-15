@@ -74,7 +74,8 @@ export const projects: Project[] = [
         useCase: "Refreshed responsive landing pages, editor navigation, canvas states, export controls, and the animation timeline to make a feature-rich creative tool feel clearer and more cohesive.",
         src: "/work/screenshot-studio.jpg",
         srcSize: { width: 1600, height: 988 },
-        liveUrl: "https://www.screenshot-studio.com/landing",
+        liveUrl: "https://screenshot-studio.quantapar.com/",
+        opensLive: true,
         sourceUrl: "https://github.com/KartikLabhshetwar/screenshot-studio",
         contributionUrl: "https://github.com/KartikLabhshetwar/screenshot-studio/commit/0740e087968b82580bff0005fd4dc464d1553775",
         tech: ["Next.js", "TypeScript", "Tailwind CSS", "Motion"]
