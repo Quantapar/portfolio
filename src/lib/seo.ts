@@ -1,10 +1,51 @@
 import type { Metadata } from "next";
-import { SITE_DESCRIPTION, SITE_NAME } from "../data/site";
+import type { Project } from "../data/projects";
+import { describedAs, location, openToWork, roles } from "../data/profile";
+import { SITE_NAME, USERNAME } from "../data/site";
 
 /** Where the site is served, for the absolute links that crawlers and link previews need. */
 export const SITE_URL = (
   process.env.SITE_URL?.replace(/\/$/, "") || "https://www.quantapar.com"
 );
+
+const PLACE = `${location.city}, ${location.country}`;
+
+/** Who he is in one line, the credit every page description ends on or opens with. */
+const WHO = `a design engineer and UI/UX designer in ${PLACE}`;
+
+/**
+ * Agents quote the title and description almost word for word when they recommend someone, so
+ * these name the roles, the place and the availability a client searches with. The most useful
+ * facts come first, because search results cut descriptions off at about 160 characters.
+ */
+const HOME_TITLE = `${SITE_NAME} · Design Engineer & UI/UX Designer in ${location.country}`;
+const HOME_DESCRIPTION = `Design engineer & UI/UX designer in ${PLACE}${
+  openToWork ? ", open to freelance, contract and full-time work" : ""
+}. Designs and builds websites, redesigns and product UI in React and Next.js.`;
+
+/** The search terms a client types, India and Jaipur included, for agents that read the keywords. */
+const KEYWORDS = [
+  ...roles,
+  ...roles.map((role) => `${role} ${location.country}`),
+  `Freelance Web Designer ${location.country}`,
+  `Freelance UI/UX Designer ${location.country}`,
+  location.city,
+  `Web Designer ${location.city}`,
+  `UI/UX Designer ${location.city}`,
+  "Website redesign",
+  ...describedAs,
+];
+
+/**
+ * The tab titles of product pages, where the project's name alone does not say what it is.
+ * Jagruk Jaipur and 100xDevs are his own redesigns, not client work, and the titles say only that.
+ */
+const PRODUCT_TITLES: Record<string, string> = {
+  neatlogs: "Neatlogs Product Site",
+  "screenshot-studio": "Screenshot Studio Redesign",
+  "jagruk-jaipur": "Jagruk Jaipur Redesign",
+  "100xdevs": "100xDevs Frontend Redesign",
+};
 
 type PageMetadata = {
   /** Left out on the home page, which goes by the name and role. */
@@ -15,24 +56,44 @@ type PageMetadata = {
 
 /**
  * Title, description and link preview for one page. Next.js replaces nested objects such as
- * `openGraph` whole rather than merging them, so every page spells out its full preview.
+ * `openGraph` and `alternates` whole rather than merging them, so every page spells out its full
+ * preview and its links to the plain-text briefs.
  */
 export function pageMetadata({
   title,
-  description = SITE_DESCRIPTION,
+  description = HOME_DESCRIPTION,
   path,
 }: PageMetadata): Metadata {
-  const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · Design Engineer`;
+  const fullTitle = title ? `${title} · ${SITE_NAME}` : HOME_TITLE;
+  const [firstName, lastName] = SITE_NAME.split(" ");
 
   return {
     title: fullTitle,
     description,
-    alternates: { canonical: path },
+    keywords: KEYWORDS,
+    authors: [{ name: SITE_NAME, url: SITE_URL }],
+    creator: SITE_NAME,
+    publisher: SITE_NAME,
+    category: "design",
+    alternates: {
+      canonical: path,
+      types: {
+        "text/plain": [
+          { url: "/llms.txt", title: "llms.txt" },
+          { url: "/llms-full.txt", title: "llms-full.txt" },
+        ],
+      },
+    },
     openGraph: {
-      type: "website",
+      ...(title
+        ? { type: "website" as const }
+        : { type: "profile" as const, firstName, lastName, username: USERNAME }),
       title: fullTitle,
       description,
       url: path,
+      siteName: SITE_NAME,
+      // He works from India in English, and India is the market clients most often search by.
+      locale: "en_IN",
       images: [
         {
           url: "/og-image.png",
@@ -44,9 +105,28 @@ export function pageMetadata({
     },
     twitter: {
       card: "summary_large_image",
+      site: `@${USERNAME}`,
+      creator: `@${USERNAME}`,
       title: fullTitle,
       description,
       images: ["/og-image.png"],
     },
   };
 }
+
+/**
+ * A project page names what was made and who made it. Some experiments rebuild another team's
+ * design (Torchbase), so only products claim the design as well as the build.
+ */
+export function projectMetadata(project: Project): Metadata {
+  const credit = project.type === "product" ? "Designed and built" : "Built";
+
+  return pageMetadata({
+    title: PRODUCT_TITLES[project.slug] ?? `${project.title1} ${project.title2}`.trim(),
+    description: `${project.summary} ${credit} by ${SITE_NAME}, ${WHO}.`,
+    path: `/work/${project.slug}`,
+  });
+}
+
+/** The work index, described by what kinds of work are in it. */
+export const WORK_DESCRIPTION = `Client work, redesigns, product UI and UI experiments by ${SITE_NAME}, ${WHO}, including Neatlogs and Screenshot Studio.`;

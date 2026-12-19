@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getProjectBySlug, projects } from "../../../data/projects";
 import { JsonLd } from "../../../components/seo/JsonLd";
-import { pageMetadata } from "../../../lib/seo";
+import { projectMetadata } from "../../../lib/seo";
 import { projectJsonLd } from "../../../lib/structuredData";
 import { ProjectPage } from "../../../views/ProjectPage";
 
@@ -21,11 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const project = getProjectBySlug((await params).slug);
   if (!project) return {};
 
-  return pageMetadata({
-    title: `${project.title1} ${project.title2}`.trim(),
-    description: project.summary,
-    path: `/work/${project.slug}`,
-  });
+  return projectMetadata(project);
 }
 
 export default async function Page({ params }: PageProps) {

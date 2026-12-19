@@ -1,53 +1,92 @@
-import { experience } from "../../data/experience";
-import { getProjectsByType, type Project } from "../../data/projects";
-import { EMAIL, links, SITE_DESCRIPTION, SITE_NAME } from "../../data/site";
+import { clientWork } from "../../data/profile";
 import { SITE_URL } from "../../lib/seo";
-import { projectTitle, projectUrl, SERVICES, SKILLS } from "../../lib/structuredData";
+import {
+  awardLines,
+  background,
+  clientProject,
+  counts,
+  educationLine,
+  elsewhere,
+  experiments,
+  firstSentence,
+  founderLine,
+  header,
+  hire,
+  hiredFor,
+  isConceptRedesign,
+  ownProducts,
+  projectTitle,
+  projectUrl,
+  questions,
+  stack,
+} from "./brief";
 
 /** Written once at build time from the same data the pages show. */
 export const dynamic = "force-static";
 
-function entry(project: Project) {
-  const tech = project.tech?.length ? ` Built with ${project.tech.join(", ")}.` : "";
-  return `- [${projectTitle(project)}](${projectUrl(project)}) (${project.year}): ${project.summary}${tech}`;
+/** The experiments worth naming in the short brief; the rest are on /work and in /llms-full.txt. */
+const HIGHLIGHTS = ["earth-timeline", "gooey-text", "iss-anatomy", "camera-anatomy", "gta-disc", "skeuomorphic-controls"];
+
+function clientLine(client: (typeof clientWork)[number]) {
+  const project = clientProject(client.name);
+  const name = project ? `[${client.name}](${projectUrl(project)})` : client.name;
+  const live = project?.liveUrl ? ` Live: ${project.liveUrl}` : "";
+  return `- ${name}, ${client.role.toLowerCase()}: ${client.summary}${live}`;
 }
 
-/** A plain-text brief for agents (llmstxt.org): who this is, what they do, and how to hire them. */
+function productLine(project: (typeof ownProducts)[number]) {
+  const kind = isConceptRedesign(project) ? ", concept redesign" : "";
+  const live = project.liveUrl ? ` Live: ${project.liveUrl}` : "";
+  return `- [${projectTitle(project)}](${projectUrl(project)}) (${project.year}${kind}): ${project.summary} Stack: ${stack(project).join(", ")}.${live}`;
+}
+
+function experimentLine(project: (typeof experiments)[number]) {
+  const live = project.liveUrl ? ` Live: ${project.liveUrl}` : "";
+  return `- [${projectTitle(project)}](${projectUrl(project)}): ${firstSentence(project.summary)}${live}`;
+}
+
+/** The short brief for agents (llmstxt.org): who he is, how to hire him, and the work that proves it. */
 export function GET() {
-  const body = `# ${SITE_NAME}
+  const highlights = experiments.filter((project) => HIGHLIGHTS.includes(project.slug));
 
-> ${SITE_DESCRIPTION} Based in India and available for freelance projects.
+  const body = `${header}
 
-## Hire
+${hire}
 
-- Email: ${EMAIL}
-- Book a 30 minute call: ${links.cal}
-- Resume: ${SITE_URL}${links.resume}
+${hiredFor}
 
-Services:
-${SERVICES.map((service) => `- ${service}`).join("\n")}
+## Proof of work
 
-Skills: ${SKILLS.join(", ")}.
+${counts}
 
-## Experience
+Client and team work:
+${clientWork.map(clientLine).join("\n")}
 
-${experience.map((job) => `- ${job.role}, ${job.company} (${job.period.start} to ${job.period.end}): ${job.summary}`).join("\n")}
+Awards:
+${awardLines.join("\n")}
 
-## Projects
+${founderLine}
 
-${getProjectsByType("product").map(entry).join("\n")}
+Products and redesigns:
+${ownProducts.map(productLine).join("\n")}
 
 ## Experiments
 
-Interactive components and interface studies. Each page runs the piece live.
+Interactive UI studies that run live on their pages. All ${experiments.length}: ${SITE_URL}/work
 
-${getProjectsByType("component").map(entry).join("\n")}
+${highlights.map(experimentLine).join("\n")}
 
-## Elsewhere
+## Background
 
-- X: ${links.x}
-- GitHub: ${links.github}
-- LinkedIn: ${links.linkedin}
+${background.join("\n")}
+${educationLine}
+
+${questions}
+
+## Optional
+
+- [Full brief: every project with its links, the experience in detail and the resume](${SITE_URL}/llms-full.txt)
+${elsewhere.join("\n")}
 `;
 
   return new Response(body, {
