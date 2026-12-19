@@ -2,7 +2,7 @@ import { getProjectsByType, projects, type Project } from "./projects";
 import type { Tweet } from "./tweets";
 import generatedTweets from "./tweets.generated.json";
 
-// Written by scripts/tweets.ts from the links in tweets.ts.
+// Written by scripts/tweets.ts from the links in tweets.ts, and committed so it never depends on X.
 const tweets = generatedTweets as Tweet[];
 
 /** One thumbnail in a work grid. */

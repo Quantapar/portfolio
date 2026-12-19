@@ -1,10 +1,13 @@
 import { existsSync } from "node:fs";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { tweetLinks, type Tweet } from "../src/data/tweets.ts";
 
 const PUBLIC_DIR = "public";
-/** Read by src/data/work.ts. Rebuilt on every run, so it is not committed. */
+/**
+ * Read by src/data/work.ts. Committed, so a build that cannot reach X still has every post:
+ * each run refreshes what X answers for and keeps the saved copy of the rest.
+ */
 const OUTPUT_FILE = "src/data/tweets.generated.json";
 const ENDPOINT = "https://cdn.syndication.twimg.com/tweet-result";
 /** Where post videos and their still frames are kept, inside the public folder. */
@@ -25,15 +28,11 @@ type RawTweet = {
     text: string;
     created_at: string;
     display_text_range: [number, number];
-    favorite_count?: number;
-    conversation_count?: number;
     entities?: {
         urls?: Array<{ url: string; display_url: string }>;
     };
     user: {
-        name: string;
         screen_name: string;
-        profile_image_url_https: string;
     };
     mediaDetails?: RawMedia[];
 };
@@ -121,13 +120,6 @@ function toTweet(raw: RawTweet): Tweet {
         url: `https://x.com/${raw.user.screen_name}/status/${raw.id_str}`,
         text: tweetText(raw),
         createdAt: raw.created_at,
-        likes: raw.favorite_count ?? 0,
-        replies: raw.conversation_count ?? 0,
-        author: {
-            name: raw.user.name,
-            handle: raw.user.screen_name,
-            avatar: raw.user.profile_image_url_https.replace("_normal.", "_x96."),
-        },
         media: tweetMedia(raw),
     };
 }
@@ -172,7 +164,19 @@ async function fetchTweet(
     return tweet;
 }
 
+/** The posts saved by the last run that reached X, by id. */
+async function savedTweets() {
+    try {
+        const saved = JSON.parse(await readFile(OUTPUT_FILE, "utf8")) as Tweet[];
+        return new Map(saved.map((tweet) => [tweet.id, tweet]));
+    } catch {
+        return new Map<string, Tweet>();
+    }
+}
+
 async function fetchTweets(publicDir: string, warn: (message: string) => void) {
+    const saved = await savedTweets();
+
     const results = await Promise.all(
         tweetLinks.map(async (link) => {
             const id = tweetId(link);
@@ -189,8 +193,9 @@ async function fetchTweets(publicDir: string, warn: (message: string) => void) {
                 );
             } catch (error) {
                 const reason = error instanceof Error ? error.message : String(error);
-                warn(`Skipping post ${id}: ${reason}.`);
-                return null;
+                const kept = saved.get(id);
+                warn(`${kept ? "Kept the saved copy of" : "Skipping"} post ${id}: ${reason}.`);
+                return kept ?? null;
             }
         }),
     );

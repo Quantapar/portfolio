@@ -3,13 +3,6 @@ export type Tweet = {
     url: string;
     text: string;
     createdAt: string;
-    likes: number;
-    replies: number;
-    author: {
-        name: string;
-        handle: string;
-        avatar: string;
-    };
     media?: {
         type: "photo" | "video";
         /** The photo, or the poster frame of a video. */
@@ -21,7 +14,8 @@ export type Tweet = {
 };
 
 // Paste post links here, in the order they should appear.
-// Text, media, and counts are pulled from X whenever the site builds.
+// Text and media are pulled from X whenever the site builds, into tweets.generated.json.
+// That file is committed: when X can't be reached, the build keeps the copy saved there.
 export const tweetLinks: string[] = [
     "https://x.com/quantapar/status/2068122566859149516",
     "https://x.com/quantapar/status/2107981350540280266",
