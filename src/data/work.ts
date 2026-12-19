@@ -9,6 +9,8 @@ const tweets = generatedTweets as Tweet[];
 export type WorkItem = {
     key: string;
     title: string;
+    /** One line on what it is. Not shown: read out by screen readers and by crawlers. */
+    summary?: string;
     image: string;
     /** A looping clip that plays in place of the image. */
     video?: string;
@@ -29,6 +31,7 @@ function toItem(project: Project): WorkItem {
     return {
         key: workKey(project),
         title: projectTitle(project),
+        summary: project.summary,
         image: project.src,
         to: project.opensLive && project.liveUrl ? project.liveUrl : `/work/${project.slug}`,
     };
@@ -52,6 +55,7 @@ const postedItems: WorkItem[] = tweets.flatMap((tweet) => {
         {
             key: tweet.id,
             title: live ? projectTitle(live) : tweet.text.split("\n")[0],
+            summary: live?.summary,
             image: tweet.media.src,
             video: tweet.media.video,
             to: live ? `/work/${live.slug}` : tweet.url,

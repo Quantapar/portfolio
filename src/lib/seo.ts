@@ -7,7 +7,7 @@ export const SITE_URL = (
 );
 
 type PageMetadata = {
-  /** Left out on the home page, which goes by the site name alone. */
+  /** Left out on the home page, which goes by the name and role. */
   title?: string;
   description?: string;
   path: string;
@@ -22,7 +22,7 @@ export function pageMetadata({
   description = SITE_DESCRIPTION,
   path,
 }: PageMetadata): Metadata {
-  const fullTitle = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
+  const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · Design Engineer`;
 
   return {
     title: fullTitle,

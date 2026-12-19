@@ -83,6 +83,15 @@ function Thumbnail({ item }: { item: WorkItem }) {
   );
 }
 
+/** The link's name, and the words a crawler gets for a thumbnail it cannot watch. */
+function EntryText({ item }: { item: WorkItem }) {
+  return (
+    <span className="sr-only">
+      {item.summary ? `${item.title}: ${item.summary}` : item.title}
+    </span>
+  );
+}
+
 /** Thumbnails only: the picture is the label, and the page behind it carries the words. */
 export function WorkGrid({ items }: WorkGridProps) {
   // The piece the cursor last touched stays lit while the cursor crosses the gaps,
@@ -117,7 +126,6 @@ export function WorkGrid({ items }: WorkGridProps) {
     const slug = liveSlug(item);
 
     return {
-      "aria-label": item.title,
       title: item.title,
       className: "work-entry block",
       "data-active": item.key === activeKey ? "" : undefined,
@@ -171,6 +179,7 @@ export function WorkGrid({ items }: WorkGridProps) {
         item.to.startsWith("/") ? (
           <TransitionLink key={item.key} to={item.to} {...entryProps(item)}>
             <Thumbnail item={item} />
+            <EntryText item={item} />
           </TransitionLink>
         ) : (
           <a
@@ -181,6 +190,7 @@ export function WorkGrid({ items }: WorkGridProps) {
             {...entryProps(item)}
           >
             <Thumbnail item={item} />
+            <EntryText item={item} />
           </a>
         ),
       )}

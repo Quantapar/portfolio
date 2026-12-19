@@ -48,6 +48,16 @@ export function LiveWork({ project }: LiveWorkProps) {
       <h1 className="sr-only">
         {`${project.title1} ${project.title2}`.trim()}
       </h1>
+      {/* The piece speaks for itself on screen. Its write-up is kept for screen readers,
+          and for crawlers, which read the HTML and never run the piece. Text only:
+          a link here would take keyboard focus somewhere nobody can see. */}
+      <div className="sr-only">
+        <p>{project.summary}</p>
+        <p>{project.useCase}</p>
+        {project.tech?.length ? (
+          <p>{`Built in ${project.year} with ${project.tech.join(", ")}.`}</p>
+        ) : null}
+      </div>
       {/* The thumbnail that was clicked grows into this. */}
       <div
         className="w-full"

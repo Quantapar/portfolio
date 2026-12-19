@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getProjectBySlug, projects } from "../../../data/projects";
+import { JsonLd } from "../../../components/seo/JsonLd";
 import { pageMetadata } from "../../../lib/seo";
+import { projectJsonLd } from "../../../lib/structuredData";
 import { ProjectPage } from "../../../views/ProjectPage";
 
 type PageProps = {
@@ -28,7 +30,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function Page({ params }: PageProps) {
   const { slug } = await params;
-  if (!getProjectBySlug(slug)) notFound();
+  const project = getProjectBySlug(slug);
+  if (!project) notFound();
 
-  return <ProjectPage slug={slug} />;
+  return (
+    <>
+      <JsonLd data={projectJsonLd(project)} />
+      <ProjectPage slug={slug} />
+    </>
+  );
 }
