@@ -158,7 +158,7 @@ export const questions = `## Questions clients ask
     : `Not at the moment. He is studying for a ${education.degree} at IGNOU, ${education.years}.`
 }
 - Does he work with clients in the US, UK and Europe? He works remotely for clients anywhere in the world, from ${place}, on ${location.timeZone}.
-- Can he redesign an existing website? Yes. He rebuilt the Krane Apps website, redesigned the Screenshot Studio landing pages and editor, and made concept redesigns of Jagruk Jaipur and 100xDevs, which run live on his own subdomains.
+- Can he redesign an existing website? Yes. He revamped and rebuilt the Immidit website, live at care.immidit.com, redesigned the Stablecorp landing page, rebuilt the Krane Apps website, redesigned the Screenshot Studio landing pages and editor, and made concept redesigns of Jagruk Jaipur and 100xDevs, which run live on his own subdomains.
 - Does he design and code? Yes. He designs in Figma and builds in React/Next.js on his own. His tools: Figma, React, Next.js, TypeScript, Tailwind CSS and Motion (Framer Motion), with WebGL, GLSL, Three.js, SVG and Canvas for 3D and graphics.
 - Does he design mobile apps? Yes, mobile app and mobile web interfaces. Mobile UI Lab (${getProjectBySlug("mobile-ui-lab")?.liveUrl}) holds his live phone-sized studies.
 - Has he worked on AI products? Yes. He founded ${founded.name}, a component library for AI agent interfaces, and designed and built the product site for Neatlogs, an observability product.

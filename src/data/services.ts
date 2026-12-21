@@ -19,7 +19,7 @@ export const services: Service[] = [
         intro: [
             "A landing page has one job. It tells a visitor what you make and gets them to the next step: sign up, book a call or join the waitlist.",
             "I do the design and the build. I design the page in Figma, then build it myself in Next.js with React, TypeScript, Tailwind CSS and Motion. The page you approve is the page that ships, because the same person makes both.",
-            "A standard landing page starts at $500 and takes about a week. A page with custom motion or a 3D piece, built with WebGL or Three.js, starts at $1,000 and takes 1 to 2 weeks. For clients in India, a landing page starts at ₹30,000.",
+            "For Stablecorp, a US company formation and invoicing service, I redesigned and built a new landing page. A standard landing page starts at $500 and takes about a week. A page with custom motion or a 3D piece, built with WebGL or Three.js, starts at $1,000 and takes 1 to 2 weeks. For clients in India, a landing page starts at ₹30,000.",
         ],
         forWho: [
             "SaaS and AI startups launching a product or a new feature",
@@ -187,7 +187,7 @@ export const services: Service[] = [
         intro: [
             "Your site works, but it looks older than your product. Or it grew one page at a time until nothing matches.",
             "I start from what you have. I go through the current site, keep what works and redesign the rest in Figma. Then I rebuild it in Next.js with React, TypeScript and Tailwind CSS, on one set of components, so new pages match the old ones.",
-            "I redesigned the editor and the landing pages of Screenshot Studio, an open-source screenshot editor, and gave the Krane Apps website a full UI revamp with a GitHub-style design. A full redesign starts at $3,000 and takes 3 to 4 weeks.",
+            "I revamped and rebuilt the website of Immidit, a nurse-at-home service in Gurugram, now live at care.immidit.com. I also redesigned the editor and the landing pages of Screenshot Studio, an open-source screenshot editor, and gave the Krane Apps website a full UI revamp with a GitHub-style design. A full redesign starts at $3,000 and takes 3 to 4 weeks.",
         ],
         forWho: [
             "Companies whose website looks older than their product",

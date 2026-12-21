@@ -89,6 +89,20 @@ export const clientWork = [
         summary: "Designs and builds product interfaces for the studio.",
     },
     {
+        name: "Immidit",
+        url: "https://care.immidit.com",
+        role: "Freelance design engineer",
+        summary:
+            "Revamped and rebuilt the website of Immidit, a nurse-at-home service in Gurugram, in Next.js. Live at care.immidit.com.",
+    },
+    {
+        name: "Stablecorp",
+        url: "https://stablecorp.ai",
+        role: "Freelance design engineer",
+        summary:
+            "Redesigned and built a new landing page for Stablecorp, a US company formation and invoicing service. The redesign runs at stablecorp.quantapar.com.",
+    },
+    {
         name: "Concision",
         role: "Freelance design engineer",
         summary:

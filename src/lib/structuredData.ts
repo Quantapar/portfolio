@@ -96,7 +96,7 @@ function engagement(property: "worksFor" | "alumniOf", work: (typeof clientWork)
   const period = pastJobs.get(work.name);
   return {
     "@type": "OrganizationRole",
-    [property]: { "@type": "Organization", name: work.name },
+    [property]: { "@type": "Organization", name: work.name, ...("url" in work ? { url: work.url } : {}) },
     roleName: work.role,
     description: work.summary,
     ...(period ? { startDate: isoMonth(period.start), endDate: isoMonth(period.end) } : {}),
