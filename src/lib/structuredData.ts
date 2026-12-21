@@ -9,11 +9,14 @@ import {
   founded,
   location,
   openToWork,
+  pricing,
   process,
   roles,
   services,
 } from "../data/profile";
+import type { Guide, Price, Service } from "../data/pages.types";
 import { type Project } from "../data/projects";
+import { services as servicePages } from "../data/services";
 import { EMAIL, links, SITE_NAME, USERNAME } from "../data/site";
 import { SITE_URL } from "./seo";
 
@@ -102,14 +105,50 @@ function engagement(property: "worksFor" | "alumniOf", work: (typeof clientWork)
 
 const freelance = experience.find((job) => job.company === "Freelance");
 
-// Each offer gets an id so the freelance practice can list the same services without restating
-// them. No seller: makesOffer on the person already says who sells.
-const offers = SERVICES.map((name, index) => ({
-  "@type": "Offer",
-  "@id": `${SITE_URL}/#service-${index + 1}`,
-  itemOffered: { "@type": "Service", name },
-  areaServed: "Worldwide",
-}));
+/** A "from" price, per month for a retainer, as schema.org reads it. */
+function priceSpecification(price: Price) {
+  return {
+    "@type": price.per === "month" ? "UnitPriceSpecification" : "PriceSpecification",
+    minPrice: price.from,
+    priceCurrency: pricing.currency,
+    ...(price.per === "month" ? { unitText: "MONTH", ...(price.note ? { description: price.note } : {}) } : {}),
+  };
+}
+
+const servicePageUrl = (service: Service) => `${SITE_URL}/services/${service.slug}`;
+
+// Each offer gets an id so the freelance practice and the service pages can point at the same one
+// without restating it. No seller: makesOffer on the person already says who sells.
+const offers = [
+  ...servicePages.map((service) => ({
+    "@type": "Offer",
+    "@id": `${servicePageUrl(service)}#offer`,
+    url: servicePageUrl(service),
+    itemOffered: { "@type": "Service", name: service.name, description: service.summary },
+    priceSpecification: priceSpecification(service.price),
+    areaServed: "Worldwide",
+  })),
+  {
+    "@type": "Offer",
+    "@id": `${SITE_URL}/#hourly`,
+    itemOffered: { "@type": "Service", name: "Design and frontend work by the hour" },
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      minPrice: pricing.hourly.min,
+      maxPrice: pricing.hourly.max,
+      priceCurrency: pricing.currency,
+      unitText: "HOUR",
+    },
+    areaServed: "Worldwide",
+  },
+  // The wider list of what he makes, for searches that name a kind of work rather than a package.
+  ...SERVICES.map((name, index) => ({
+    "@type": "Offer",
+    "@id": `${SITE_URL}/#service-${index + 1}`,
+    itemOffered: { "@type": "Service", name },
+    areaServed: "Worldwide",
+  })),
+];
 
 const person = {
   "@type": "Person",
@@ -197,6 +236,7 @@ export const personJsonLd = {
       ...(freelance ? { foundingDate: isoMonth(freelance.period.start) } : {}),
       address: { "@id": ADDRESS_ID },
       areaServed: "Worldwide",
+      priceRange: `$${pricing.hourly.min} to $${pricing.hourly.max} an hour; projects from $${Math.min(...servicePages.map((service) => service.price.from))}`,
       makesOffer: offers.map((offer) => ({ "@id": offer["@id"] })),
     },
     {
@@ -249,5 +289,136 @@ export function workIndexJsonLd(items: Project[]) {
         item: creativeWork(project),
       })),
     },
+  };
+}
+
+function breadcrumbs(items: { name: string; path: string }[]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: `${SITE_URL}${item.path}`,
+    })),
+  };
+}
+
+function faqPage(url: string, faq: { question: string; answer: string }[]) {
+  return {
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    url,
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}
+
+const provider = { "@type": "Person", "@id": PERSON_ID, name: SITE_NAME, url: SITE_URL };
+
+export function serviceJsonLd(service: Service) {
+  const url = servicePageUrl(service);
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: service.name,
+        serviceType: service.name,
+        description: service.summary,
+        url,
+        provider,
+        areaServed: "Worldwide",
+        offers: [
+          {
+            "@type": "Offer",
+            "@id": `${url}#offer`,
+            url,
+            priceSpecification: priceSpecification(service.price),
+          },
+          ...(service.upgrade
+            ? [{ "@type": "Offer", name: service.upgrade.name, url, priceSpecification: priceSpecification(service.upgrade) }]
+            : []),
+        ],
+      },
+      faqPage(url, service.faq),
+      breadcrumbs([
+        { name: "Home", path: "" },
+        { name: "Services", path: "/services" },
+        { name: service.name, path: `/services/${service.slug}` },
+      ]),
+    ],
+  };
+}
+
+export function servicesIndexJsonLd() {
+  const url = `${SITE_URL}/services`;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": url,
+    url,
+    name: `Services and prices · ${SITE_NAME}`,
+    about: { "@id": PERSON_ID },
+    mainEntity: {
+      "@type": "OfferCatalog",
+      name: `Services by ${SITE_NAME}`,
+      itemListElement: servicePages.map((service) => ({
+        "@type": "Offer",
+        url: servicePageUrl(service),
+        itemOffered: { "@type": "Service", name: service.name, description: service.summary, provider },
+        priceSpecification: priceSpecification(service.price),
+      })),
+    },
+  };
+}
+
+export function hireJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${SITE_URL}/hire`,
+    url: `${SITE_URL}/hire`,
+    name: `Hire ${SITE_NAME}`,
+    about: { "@id": PERSON_ID },
+    mainEntity: { "@id": PERSON_ID },
+    isPartOf: { "@id": WEBSITE_ID },
+  };
+}
+
+export function guideJsonLd(guide: Guide) {
+  const url = `${SITE_URL}/guides/${guide.slug}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: guide.title,
+        description: guide.description,
+        abstract: guide.summary,
+        url,
+        mainEntityOfPage: url,
+        inLanguage: "en",
+        datePublished: guide.updated,
+        dateModified: guide.updated,
+        author: provider,
+        publisher: provider,
+        image: `${SITE_URL}/og-image.png`,
+      },
+      ...(guide.faq?.length ? [faqPage(url, guide.faq)] : []),
+      breadcrumbs([
+        { name: "Home", path: "" },
+        { name: "Guides", path: "/guides" },
+        { name: guide.title, path: `/guides/${guide.slug}` },
+      ]),
+    ],
   };
 }

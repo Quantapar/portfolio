@@ -13,6 +13,8 @@ import {
   header,
   hire,
   hiredFor,
+  guideLines,
+  prices,
   isConceptRedesign,
   ownProducts,
   projectTitle,
@@ -53,6 +55,8 @@ export function GET() {
 
 ${hire}
 
+${prices}
+
 ${hiredFor}
 
 ## Proof of work
@@ -82,6 +86,10 @@ ${background.join("\n")}
 ${educationLine}
 
 ${questions}
+
+## Guides for clients
+
+${guideLines.join("\n")}
 
 ## Optional
 

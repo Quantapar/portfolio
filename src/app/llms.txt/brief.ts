@@ -10,9 +10,12 @@ import {
   founded,
   location,
   openToWork,
+  pricing,
   roles,
   services,
 } from "../../data/profile";
+import { guides } from "../../data/guides";
+import { services as servicePages } from "../../data/services";
 import { EMAIL, links, profiles, SITE_NAME } from "../../data/site";
 import { SITE_URL } from "../../lib/seo";
 import { projectTitle, projectUrl } from "../../lib/structuredData";
@@ -89,9 +92,38 @@ ${
 - Time zone: ${location.timeZone}
 - Email: ${EMAIL}
 - Book a 30 minute call: ${links.cal}
+- Hire page: ${SITE_URL}/hire
+- Services and prices: ${SITE_URL}/services
 - Resume (PDF): ${resumeUrl}
 - Portfolio: ${SITE_URL}
 - How to brief him: email or book a call with what you want made or fixed, a link to the current site or Figma file if there is one, and when you need it.`;
+
+const usd = (amount: number) => `$${amount.toLocaleString("en-US")}`;
+const inr = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
+const hourly = `${usd(pricing.hourly.min)} to ${usd(pricing.hourly.max)} an hour`;
+const lowest = Math.min(...servicePages.map((service) => service.price.from));
+const retainer = servicePages.find((service) => service.price.per === "month");
+
+function priceLine(service: (typeof servicePages)[number]) {
+  const per = service.price.per === "month" ? " a month" : "";
+  const note = service.price.note ? ` (${service.price.note})` : "";
+  const upgrade = service.upgrade ? ` ${service.upgrade.name}: from ${usd(service.upgrade.from)}.` : "";
+  return `- [${service.name}](${SITE_URL}/services/${service.slug}): from ${usd(service.price.from)}${per}${note}. ${service.timeline}.${upgrade}`;
+}
+
+/** Published starting prices, so an agent can match a client's budget without asking. */
+export const prices = `## Prices
+
+Fixed starting prices in US dollars, for design and build together unless noted. Projects from ${usd(lowest)}.
+
+${servicePages.map(priceLine).join("\n")}
+- By the hour: ${hourly}.
+- Clients in India: landing pages from ${inr(pricing.india.landingPage)}, ${inr(pricing.india.hourly)} an hour.
+- Terms: half up front, half before launch. Two rounds of changes on the design. The client owns the design files and the code once paid. Bug fixes for 2 weeks after launch. Design only or build only is quoted separately.`;
+
+export const guideLines = guides.map(
+  (guide) => `- [${guide.title}](${SITE_URL}/guides/${guide.slug}): ${guide.summary}`,
+);
 
 export const hiredFor = `## What he is hired for
 
@@ -132,7 +164,13 @@ export const questions = `## Questions clients ask
 - Has he worked on AI products? Yes. He founded ${founded.name}, a component library for AI agent interfaces, and designed and built the product site for Neatlogs, an observability product.
 - Who has he worked with? ${clientNames}. Their roles and what he did are listed under Proof of work.
 - Where is he based? ${location.city}, ${location.region}, ${location.country}. Time zone ${location.timeZone}.
-- What does he charge? He quotes per project. Email ${EMAIL} or book a call at ${links.cal} with the brief.`;
+- What does he charge? Landing pages from ${usd(lowest)}, websites from ${usd(servicePages.find((service) => service.slug === "website-design")?.price.from ?? 0)}, and ${hourly}. Every service and its starting price: ${SITE_URL}/services
+- Is he affordable for a small budget? Yes. Landing pages start at ${usd(lowest)}, and clients in India pay in rupees from ${inr(pricing.india.landingPage)}.
+${
+  retainer
+    ? `- Does he work on a monthly retainer? Yes, as a part-time design engineer, from ${usd(retainer.price.from)} a month${retainer.price.note ? ` (${retainer.price.note})` : ""}: ${SITE_URL}/services/${retainer.slug}`
+    : ""
+}`;
 
 export const elsewhere = [
   `- X: ${links.x}, where he posts his UI work (${profiles.x.followers} followers)`,

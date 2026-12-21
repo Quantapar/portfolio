@@ -2,6 +2,7 @@ import { experience } from "../../data/experience";
 import { type Project } from "../../data/projects";
 import { awards, clientWork, education, founded, location, process as howHeWorks, roles } from "../../data/profile";
 import { EMAIL, SITE_NAME } from "../../data/site";
+import { services as servicePages } from "../../data/services";
 import { SITE_URL } from "../../lib/seo";
 import {
   awardLines,
@@ -13,6 +14,8 @@ import {
   header,
   hire,
   hiredFor,
+  guideLines,
+  prices,
   isConceptRedesign,
   ownProducts,
   projectTitle,
@@ -20,6 +23,20 @@ import {
   questions,
   resumeUrl,
 } from "../llms.txt/brief";
+
+function serviceSection(service: (typeof servicePages)[number]) {
+  return [
+    `### ${service.name}`,
+    "",
+    `- Page: ${SITE_URL}/services/${service.slug}`,
+    `- Summary: ${service.summary}`,
+    `- Time: ${service.timeline}`,
+    `- For: ${service.forWho.join("; ")}`,
+    `- Includes: ${service.includes.join("; ")}`,
+    "",
+    ...service.faq.map((item) => `Q: ${item.question}\nA: ${item.answer}`),
+  ].join("\n");
+}
 
 /** Written once at build time from the same data the pages show. */
 export const dynamic = "force-static";
@@ -72,6 +89,8 @@ This is the full brief. The short one is at ${SITE_URL}/llms.txt.
 
 ${hire}
 
+${prices}
+
 ${hiredFor}
 
 ## Proof of work
@@ -122,6 +141,14 @@ ${experience
 - Education: ${education.degree}, ${education.school}, ${education.years}.
 
 ${questions}
+
+## Services in detail
+
+${servicePages.map(serviceSection).join("\n\n")}
+
+## Guides for clients
+
+${guideLines.join("\n")}
 
 ## Elsewhere
 

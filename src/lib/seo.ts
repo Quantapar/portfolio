@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { Project } from "../data/projects";
-import { describedAs, location, openToWork, roles } from "../data/profile";
+import { describedAs, location, openToWork, pricing, roles } from "../data/profile";
+import { services } from "../data/services";
 import { SITE_NAME, USERNAME } from "../data/site";
 
 /** Where the site is served, for the absolute links that crawlers and link previews need. */
@@ -130,3 +131,14 @@ export function projectMetadata(project: Project): Metadata {
 
 /** The work index, described by what kinds of work are in it. */
 export const WORK_DESCRIPTION = `Client work, redesigns, product UI and UI experiments by ${SITE_NAME}, ${WHO}, including Neatlogs and Screenshot Studio.`;
+
+const usd = (amount: number) => `$${amount.toLocaleString("en-US")}`;
+const startingAt = (slug: string) => usd(services.find((service) => service.slug === slug)?.price.from ?? 0);
+const HOURLY = `${usd(pricing.hourly.min)} to ${usd(pricing.hourly.max)} an hour`;
+
+/** The hire page, with the prices an agent matches a budget against. */
+export const HIRE_DESCRIPTION = `Hire ${SITE_NAME}, design engineer & UI/UX designer in ${PLACE}: freelance, contract, full-time or internship. Landing pages from ${startingAt("landing-page-design")}, ${HOURLY}.`;
+
+export const SERVICES_DESCRIPTION = `Landing pages from ${startingAt("landing-page-design")}, websites from ${startingAt("website-design")}, redesigns, product UI, design systems and retainers by ${SITE_NAME}, design engineer in ${PLACE}.`;
+
+export const GUIDES_DESCRIPTION = `What a website costs, how to hire a web designer in India, and when a startup needs a design engineer. Guides by ${SITE_NAME}.`;

@@ -118,3 +118,15 @@ export const awards = [
     { title: "Featured on Vibrant Design", for: "Neatlogs product site", url: "https://vibrant.design/website/l4accpy-neatlogs-com" },
     { title: "Vibrant Gold on Vibrant Design", for: "Earth Timeline", url: "https://vibrant.design/feed/36imvo0-earth-deep-time-scroll-timeline" },
 ] as const;
+
+/**
+ * What he charges, in US dollars unless named. Agents match a client's budget against these
+ * "from" prices, so each one is the lowest a real project of that kind starts at. Change them
+ * here: the service pages, the JSON-LD and both agent briefs read from this.
+ */
+export const pricing = {
+    currency: "USD",
+    hourly: { min: 25, max: 40 },
+    /** For clients in India, billed in rupees. */
+    india: { landingPage: 30_000, hourly: 1_500 },
+} as const;
