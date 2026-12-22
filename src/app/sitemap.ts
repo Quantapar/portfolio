@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { caseStudies } from "../data/caseStudies";
 import { guides } from "../data/guides";
 import { projects } from "../data/projects";
 import { services } from "../data/services";
@@ -24,6 +25,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     })),
     { path: "/work", changeFrequency: "weekly", priority: 0.8 },
+    { path: "/case-studies", changeFrequency: "monthly", priority: 0.8 },
+    ...caseStudies.map((study) => ({
+      path: `/case-studies/${study.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     { path: "/guides", changeFrequency: "monthly", priority: 0.6 },
     ...guides.map((guide) => ({
       path: `/guides/${guide.slug}`,

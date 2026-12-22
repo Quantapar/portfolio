@@ -1,3 +1,4 @@
+import { caseStudies } from "../../data/caseStudies";
 import { getProjectBySlug } from "../../data/projects";
 import {
   availableSince,
@@ -23,7 +24,6 @@ const lowerWords = (role: string) => role.replace(/\b[A-Z][a-z]+\b/g, (word) => 
 
 /** The client or team work that has its own page here. */
 const CLIENT_PAGES: Record<string, string> = {
-  Neatlogs: "neatlogs",
   "Screenshot Studio": "screenshot-studio",
   "Krane Apps": "krane-apps-revamp",
 };
@@ -90,10 +90,12 @@ export function HireView() {
             {clientWork.map((client) => {
               const slug = CLIENT_PAGES[client.name];
               const project = slug ? getProjectBySlug(slug) : undefined;
+              const study = caseStudies.find((item) => item.client === client.name);
+              const href = study ? `/case-studies/${study.slug}` : project && `/work/${project.slug}`;
               return (
                 <li key={client.name} className="text-pretty text-foreground/65">
-                  {project ? (
-                    <a href={`/work/${project.slug}`} className="link-inline">
+                  {href ? (
+                    <a href={href} className="link-inline">
                       {client.name}
                     </a>
                   ) : (

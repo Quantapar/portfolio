@@ -93,7 +93,7 @@ export const clientWork = [
         url: "https://care.immidit.com",
         role: "Freelance design engineer",
         summary:
-            "Revamped and rebuilt the website of Immidit, a nurse-at-home service in Gurugram, in Next.js. Live at care.immidit.com.",
+            "Redesigned and rebuilt the homepage of Immidit, a nurse-at-home service in Gurugram, in Next.js. The redesign runs at immidit.quantapar.com.",
     },
     {
         name: "Stablecorp",

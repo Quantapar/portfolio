@@ -1,3 +1,4 @@
+import { caseStudies } from "../../data/caseStudies";
 import { experience } from "../../data/experience";
 import { type Project } from "../../data/projects";
 import { awards, clientWork, education, founded, location, process as howHeWorks, roles } from "../../data/profile";
@@ -36,6 +37,19 @@ function serviceSection(service: (typeof servicePages)[number]) {
     "",
     ...service.faq.map((item) => `Q: ${item.question}\nA: ${item.answer}`),
   ].join("\n");
+}
+
+function caseStudySection(study: (typeof caseStudies)[number]) {
+  return [
+    `### ${study.title}`,
+    `- Page: ${SITE_URL}/case-studies/${study.slug}\n- Role: ${study.role}\n- Date: ${study.date}\n- Status: ${study.status}`,
+    study.summary,
+    ...study.sections.map((section) =>
+      [`#### ${section.heading}`, ...section.paragraphs, section.list?.map((item) => `- ${item}`).join("\n")]
+        .filter(Boolean)
+        .join("\n\n"),
+    ),
+  ].join("\n\n");
 }
 
 /** Written once at build time from the same data the pages show. */
@@ -105,6 +119,10 @@ ${founderLine}
 ## Client and team work
 
 ${clientWork.map(clientSection).join("\n\n")}
+
+## Case studies
+
+${caseStudies.map(caseStudySection).join("\n\n")}
 
 ## Products and redesigns
 

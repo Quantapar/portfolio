@@ -3,6 +3,7 @@ import { SITE_URL } from "../../lib/seo";
 import {
   awardLines,
   background,
+  caseStudyLines,
   clientProject,
   counts,
   educationLine,
@@ -65,6 +66,9 @@ ${counts}
 
 Client and team work:
 ${clientWork.map(clientLine).join("\n")}
+
+Case studies:
+${caseStudyLines.join("\n")}
 
 Awards:
 ${awardLines.join("\n")}

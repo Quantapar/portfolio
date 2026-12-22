@@ -14,7 +14,7 @@ import {
   roles,
   services,
 } from "../data/profile";
-import type { Guide, Price, Service } from "../data/pages.types";
+import type { CaseStudy, Guide, Price, Service } from "../data/pages.types";
 import { type Project } from "../data/projects";
 import { services as servicePages } from "../data/services";
 import { EMAIL, links, SITE_NAME, USERNAME } from "../data/site";
@@ -389,6 +389,38 @@ export function hireJsonLd() {
     about: { "@id": PERSON_ID },
     mainEntity: { "@id": PERSON_ID },
     isPartOf: { "@id": WEBSITE_ID },
+  };
+}
+
+export function caseStudyJsonLd(study: CaseStudy) {
+  const path = `/case-studies/${study.slug}`;
+  const url = `${SITE_URL}${path}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: study.title,
+        description: study.description,
+        abstract: study.summary,
+        url,
+        mainEntityOfPage: url,
+        inLanguage: "en",
+        datePublished: study.updated,
+        dateModified: study.updated,
+        author: provider,
+        publisher: provider,
+        image: `${SITE_URL}/og-image.png`,
+        about: { "@type": "CreativeWork", name: `${study.client} website`, url: study.live, creator: provider },
+      },
+      breadcrumbs([
+        { name: "Home", path: "" },
+        { name: "Case studies", path: "/case-studies" },
+        { name: study.client, path },
+      ]),
+    ],
   };
 }
 

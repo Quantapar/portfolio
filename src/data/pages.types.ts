@@ -64,3 +64,26 @@ export type Guide = {
   services: string[];
   faq?: Faq[];
 };
+
+export type CaseStudy = {
+  slug: string;
+  client: string;
+  title: string;
+  /** Meta description, at most 160 characters. */
+  description: string;
+  /** Who the client is and what he did, in two sentences. */
+  summary: string;
+  role: string;
+  /** Month and year of the work. */
+  date: string;
+  stack: string[];
+  /** Where his version can be seen. */
+  live: string;
+  /** Which site runs what, so nobody takes the redesign for the client's current site. */
+  status: string;
+  /** ISO date the page was last checked. */
+  updated: string;
+  sections: GuideSection[];
+  /** Service slugs this kind of work belongs to. */
+  services: string[];
+};

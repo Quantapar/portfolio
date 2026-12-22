@@ -20,7 +20,8 @@ export default function Page() {
           ` Open to ${new Intl.ListFormat("en", { type: "conjunction" }).format(engagements.map((kind) => kind.toLowerCase()))}.`}{" "}
         Landing pages from ${Math.min(...services.map((service) => service.price.from))}, ${pricing.hourly.min} to $
         {pricing.hourly.max} an hour. <a href="/hire" tabIndex={-1}>Hire him</a>,{" "}
-        <a href="/services" tabIndex={-1}>see services and prices</a> or{" "}
+        <a href="/services" tabIndex={-1}>see services and prices</a>,{" "}
+        <a href="/case-studies" tabIndex={-1}>read his case studies</a> or{" "}
         <a href="/guides" tabIndex={-1}>read his guides to hiring a designer</a>.
       </p>
     </>

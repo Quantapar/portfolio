@@ -187,7 +187,7 @@ export const services: Service[] = [
         intro: [
             "Your site works, but it looks older than your product. Or it grew one page at a time until nothing matches.",
             "I start from what you have. I go through the current site, keep what works and redesign the rest in Figma. Then I rebuild it in Next.js with React, TypeScript and Tailwind CSS, on one set of components, so new pages match the old ones.",
-            "I revamped and rebuilt the website of Immidit, a nurse-at-home service in Gurugram, now live at care.immidit.com. I also redesigned the editor and the landing pages of Screenshot Studio, an open-source screenshot editor, and gave the Krane Apps website a full UI revamp with a GitHub-style design. A full redesign starts at $3,000 and takes 3 to 4 weeks.",
+            "I redesigned and rebuilt the homepage of Immidit, a nurse-at-home service in Gurugram. The redesign runs at immidit.quantapar.com. I also redesigned the editor and the landing pages of Screenshot Studio, an open-source screenshot editor, and gave the Krane Apps website a full UI revamp with a GitHub-style design. A full redesign starts at $3,000 and takes 3 to 4 weeks.",
         ],
         forWho: [
             "Companies whose website looks older than their product",
