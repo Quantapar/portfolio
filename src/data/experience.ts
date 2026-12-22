@@ -37,7 +37,7 @@ export const experience: Experience[] = [
         },
         summary: "Designing and building product interfaces for clients, e.g. Screenshot Studio",
         highlight: "Screenshot Studio",
-        href: "https://www.screenshot-studio.com/landing",
+        href: "https://screenshot-studio.quantapar.com/",
         preview: "/work/screenshot-studio.jpg",
         logo: {
             kind: "icon",
