@@ -7,7 +7,7 @@ export function CaseStudiesIndex() {
       <article className="flex flex-col gap-6">
         <Crumbs items={[{ label: "Home", href: "/" }, { label: "Case studies" }]} />
         <PageHeader title="Case studies" />
-        <Text>Client and team projects, with the problem, the decisions and what I built.</Text>
+        <Text>Client, team and open-source projects, with the problem, the decisions and what I built.</Text>
         <ul className="flex flex-col gap-6">
           {caseStudies.map((study) => (
             <li key={study.slug} className="flex flex-col gap-1">

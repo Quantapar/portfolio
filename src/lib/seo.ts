@@ -142,6 +142,6 @@ export const HIRE_DESCRIPTION = `Hire ${SITE_NAME}, design engineer & UI/UX desi
 export const SERVICES_DESCRIPTION = `Landing pages from ${startingAt("landing-page-design")}, websites from ${startingAt("website-design")}, redesigns, product UI, design systems and retainers by ${SITE_NAME}, design engineer in ${PLACE}.`;
 
 /** The case studies, by client. */
-export const CASE_STUDIES_DESCRIPTION = `Case studies by ${SITE_NAME}, freelance UI/UX designer & developer in ${PLACE}: Immidit, Stablecorp and Neatlogs.`;
+export const CASE_STUDIES_DESCRIPTION = `Case studies by ${SITE_NAME}, freelance UI/UX designer & developer in ${PLACE}: Immidit, Stablecorp, Neatlogs and Screenshot Studio.`;
 
 export const GUIDES_DESCRIPTION = `What a website costs, how to hire a web designer in India, and when a startup needs a design engineer. Guides by ${SITE_NAME}.`;

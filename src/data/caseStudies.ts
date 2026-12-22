@@ -194,6 +194,76 @@ export const caseStudies: CaseStudy[] = [
         ],
         services: ["website-design", "landing-page-design"],
     },
+    {
+        slug: "screenshot-studio",
+        client: "Screenshot Studio",
+        title: "Screenshot Studio: redesigning an open-source image editor",
+        description:
+            "Case study: redesigning Screenshot Studio, a free open-source screenshot editor, then designing and building device mockups, templates and a simpler timeline.",
+        summary:
+            "Screenshot Studio is a free, open-source editor that turns plain screenshots into polished images and video in the browser. I redesigned its landing pages and editor, then designed and built new features for it, in six merged pull requests.",
+        role: "Open-source contributor: design and build",
+        date: "Aug to Sep 2026",
+        stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion", "Zustand"],
+        live: "https://screenshot-studio.quantapar.com",
+        status:
+            "The landing page has changed since, so that link is an archive of the version I contributed. The editor is at screenshot-studio.com, and the code is public at github.com/opennookorg/screenshot-studio.",
+        updated: "2026-12-22",
+        sections: [
+            {
+                heading: "The project",
+                paragraphs: [
+                    "Screenshot Studio is maintained by Kartik Labhshetwar with a group of contributors, and had over 1,100 stars on GitHub in December 2026. I did not start it. My part is six pull requests, numbers 106, 115, 119, 121, 122 and 123, all public and merged by Kartik between 13 August and 14 September 2026.",
+                    "The editor already did a lot: backgrounds, browser frames, 3D effects, animation and export. The work was to make all of that feel like one product, and then to add to it without making it harder to use.",
+                ],
+            },
+            {
+                heading: "One visual system for the site and the editor",
+                paragraphs: [
+                    "The first pull request covered both sides at once: the landing page and its supporting pages, and the editor's header, panels, controls, dialogs, timeline and export screen. It changed 123 files. Doing them together meant the page that sells the editor and the editor itself look like the same product.",
+                    "It also improved how the canvas sizes itself, the loading states, the feedback when you upload an image, and the layouts on phones. The backend and the export pipeline were left alone, which kept a large visual change easier to review.",
+                ],
+            },
+            {
+                heading: "Device mockups you can edit on the canvas",
+                paragraphs: [
+                    "The second added phones, watches and laptops, up to six on one canvas. You drag, resize and rotate a device where it stands, and drop a screenshot straight onto its screen.",
+                ],
+                list: [
+                    "Six ready-made layouts, such as Duo Split and Trio Fan. A layout is only available when it suits the number of devices you have.",
+                    "Clicking the active layout again brings back the arrangement you had made by hand.",
+                    "An empty screen shows where to upload while you work, but that prompt never appears in the exported image.",
+                    "Dropping an image on a device fills that device, instead of replacing the main image.",
+                ],
+            },
+            {
+                heading: "A workspace for App Store screenshots",
+                paragraphs: [
+                    "An App Store listing needs a set of screenshots that belong together, which is awkward to make one image at a time. I built a separate workspace for it: begin with an eight-screen template or a blank screen, edit the text, colors, layout and device position, and download the whole set as a ZIP. The project is saved in the browser, so a refresh does not lose it.",
+                    "A follow-up added undo and redo. Related edits count as one step, so undoing a drag takes one press rather than dozens. The history stops at 30 steps and has a limit on image data, so a long session does not keep using more memory.",
+                ],
+            },
+            {
+                heading: "Templates that keep your image",
+                paragraphs: [
+                    "The template library has two groups, still images and animations. Switching between templates keeps the screenshot you uploaded, so you can try several on your own work. Animated templates arrive as a normal timeline that you can keep editing.",
+                ],
+            },
+            {
+                heading: "A simpler timeline",
+                paragraphs: [
+                    "The last one simplified the animation timeline. It now runs beneath both side panels, which gives it more width at the same height, and the preview resizes to fit so the editor does not scroll. Changing the length of one animation is separate from changing the length of the whole video.",
+                ],
+            },
+            {
+                heading: "Working in someone else's codebase",
+                paragraphs: [
+                    "Each pull request says what changed and how it was tested. Four of the six added automated tests for the new behavior, and the suite stood at 94 passing tests by the last two. Anyone can read the code and the descriptions on GitHub.",
+                ],
+            },
+        ],
+        services: ["product-ui-design", "website-redesign"],
+    },
 ];
 
 export const getCaseStudy = (slug: string) => caseStudies.find((study) => study.slug === slug);
