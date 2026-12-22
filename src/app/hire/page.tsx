@@ -4,7 +4,7 @@ import { HIRE_DESCRIPTION, pageMetadata } from "../../lib/seo";
 import { hireJsonLd } from "../../lib/structuredData";
 
 export const metadata = pageMetadata({
-  title: "Hire a Design Engineer & UI/UX Designer in India",
+  title: "Hire a Freelance UI/UX Designer & Developer in India",
   description: HIRE_DESCRIPTION,
   path: "/hire",
 });

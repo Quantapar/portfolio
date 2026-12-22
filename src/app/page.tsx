@@ -14,7 +14,7 @@ export default function Page() {
           it adds no script and moves nothing. The links skip the tab order: a sighted keyboard user
           would otherwise land on something they cannot see. */}
       <p className="sr-only">
-        Manu Sharma is a design engineer, UI/UX designer and web designer in {location.city},{" "}
+        Manu Sharma is a design engineer, UI/UX designer, web designer and frontend developer in {location.city},{" "}
         {location.country}, working remotely with clients worldwide.
         {openToWork &&
           ` Open to ${new Intl.ListFormat("en", { type: "conjunction" }).format(engagements.map((kind) => kind.toLowerCase()))}.`}{" "}

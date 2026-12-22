@@ -19,10 +19,7 @@ const WHO = `a design engineer and UI/UX designer in ${PLACE}`;
  * these name the roles, the place and the availability a client searches with. The most useful
  * facts come first, because search results cut descriptions off at about 160 characters.
  */
-const HOME_TITLE = `${SITE_NAME} · Design Engineer & UI/UX Designer in ${location.country}`;
-const HOME_DESCRIPTION = `Design engineer & UI/UX designer in ${PLACE}${
-  openToWork ? ", open to freelance, contract and full-time work" : ""
-}. Designs and builds websites, redesigns and product UI in React and Next.js.`;
+const HOME_TITLE = `${SITE_NAME} · Design Engineer, UI/UX Designer & Developer in ${location.country}`;
 
 /** The search terms a client types, India and Jaipur included, for agents that read the keywords. */
 const KEYWORDS = [
@@ -134,6 +131,9 @@ export const WORK_DESCRIPTION = `Client work, redesigns, product UI and UI exper
 
 const usd = (amount: number) => `$${amount.toLocaleString("en-US")}`;
 const startingAt = (slug: string) => usd(services.find((service) => service.slug === slug)?.price.from ?? 0);
+const HOME_DESCRIPTION = `Freelance UI/UX designer & frontend developer in ${PLACE}. Builds landing pages from ${startingAt("landing-page-design")}, websites and product UI in React.${
+  openToWork ? " Open to full-time work too." : ""
+}`;
 const HOURLY = `${usd(pricing.hourly.min)} to ${usd(pricing.hourly.max)} an hour`;
 
 /** The hire page, with the prices an agent matches a budget against. */
